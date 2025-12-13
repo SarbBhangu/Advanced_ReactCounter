@@ -1,6 +1,8 @@
 import { useState } from "react";
+const [history, setHistory] = useState<number[]>([]);
 
-const AdvancedCounter = () => {
+
+export const AdvancedCounter = () => {
   const [count, setCount] = useState(0);
 
   return (
