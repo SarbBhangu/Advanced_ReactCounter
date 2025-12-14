@@ -46,6 +46,19 @@ const AdvancedCounter = () => {
       <button type="button" onClick={handleReset}>
         Reset
       </button>
+
+      <h3>History</h3>
+
+      {history.length === 0 ? (
+        <p>No history yet.</p>
+      ) : (
+        <ul>
+          {history.map((value, index) => (
+            <li key={index}>{value}</li>
+          ))}
+        </ul>
+      )}
+
     </section>
   );
 };
