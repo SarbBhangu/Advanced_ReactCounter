@@ -1,56 +1,51 @@
 import { useState, useEffect } from "react";
 
-
 const AdvancedCounter = () => {
-  
   const [count, setCount] = useState(() => {
-  const saved = localStorage.getItem("count");
-  return saved ? Number(saved) : 0;
-});
+    const saved = localStorage.getItem("count");
+    return saved ? Number(saved) : 0;
+  });
 
   const [history, setHistory] = useState<number[]>([]);
 
   useEffect(() => {
-  localStorage.setItem("count", count.toString());
-}, [count]);
+    localStorage.setItem("count", count.toString());
+  }, [count]);
+
+  const handleIncrement = () => {
+    const newCount = count + 1;
+    setCount(newCount);
+    setHistory([...history, newCount]);
+  };
+
+  const handleDecrement = () => {
+    const newCount = count - 1;
+    setCount(newCount);
+    setHistory([...history, newCount]);
+  };
+
+  const handleReset = () => {
+    setCount(0);
+    setHistory([]);
+    localStorage.setItem("count", "0");
+  };
 
   return (
     <section>
       <h2>Counter</h2>
       <p>Current Count: {count}</p>
 
-      <button
-        type="button"
-        onClick={() => {
-          const newCount = count + 1;
-          setCount(newCount);
-          setHistory([...history, newCount]);
-        }}
-      >
+      <button type="button" onClick={handleIncrement}>
         Increment
       </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          const newCount = count - 1;
-          setCount(newCount);
-          setHistory([...history, newCount]);
-        }}
-      >
+      <button type="button" onClick={handleDecrement}>
         Decrement
       </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          setCount(0);
-          setHistory([]);
-       }}
-      >
-      Reset
+      <button type="button" onClick={handleReset}>
+        Reset
       </button>
-
     </section>
   );
 };
