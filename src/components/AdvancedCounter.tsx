@@ -2,7 +2,12 @@ import { useState, useEffect } from "react";
 
 
 const AdvancedCounter = () => {
-  const [count, setCount] = useState(0);
+  
+  const [count, setCount] = useState(() => {
+  const saved = localStorage.getItem("count");
+  return saved ? Number(saved) : 0;
+});
+
   const [history, setHistory] = useState<number[]>([]);
 
   useEffect(() => {
