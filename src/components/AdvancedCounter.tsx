@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 
 const AdvancedCounter = () => {
   const [count, setCount] = useState(0);
   const [history, setHistory] = useState<number[]>([]);
+
+  useEffect(() => {
+  localStorage.setItem("count", count.toString());
+}, [count]);
 
   return (
     <section>
